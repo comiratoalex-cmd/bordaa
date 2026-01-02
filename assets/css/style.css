@@ -1,0 +1,61 @@
+﻿* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background:#0b0b14;
+  color:white;
+  font-family:'Segoe UI',sans-serif;
+  display:flex;
+  height:100vh;
+  overflow:hidden;
+}
+.sidebar {
+  width:340px;
+  padding:20px;
+  overflow-y:auto;
+  background:rgba(20,20,35,0.75);
+  backdrop-filter:blur(10px);
+  border-right:2px solid rgba(255,255,255,0.1);
+}
+.group { margin-bottom:20px; }
+.group label { display:block; margin-bottom:6px; opacity:0.8; }
+.group input, .group select {
+  width:100%; padding:8px;
+  background:#12121c;
+  border:none;
+  border-radius:6px;
+  color:white;
+}
+.preview { flex:1; display:flex; justify-content:center; align-items:center; position:relative; }
+.parallax-bg {
+  position:absolute;
+  width:150%; height:150%;
+  background:radial-gradient(circle at 30% 30%, #444 0%, #111 60%, #000 100%);
+  animation:floatBg 20s linear infinite;
+  mix-blend-mode:screen;
+}
+@keyframes floatBg {
+  0%{transform:translate(-5%,-5%) scale(1);}
+  50%{transform:translate(5%,5%) scale(1.1);}
+  100%{transform:translate(-5%,-5%) scale(1);}
+}
+.border-box {
+  --w:100%;
+  --h:6px;
+  --borderW:3px;
+  --radius:0px;
+  width:var(--w);
+  height:var(--h);
+  position:relative;
+}
+.border-box::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  padding:var(--borderW);
+  background:conic-gradient(from var(--angle), var(--c1), var(--c2), var(--c3), var(--c4));
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  animation:spin var(--speed) linear infinite;
+  filter:drop-shadow(0 0 10px var(--glow));
+}
+@keyframes spin { 0%{--angle:0deg;} 100%{--angle:360deg;} }
